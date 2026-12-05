@@ -53,23 +53,27 @@ function localDate(){const d=new Date();return [d.getFullYear(),String(d.getMont
 function setupLink(id,url){const a=$(id);if(url){a.href=url;a.target='_blank'}else{a.removeAttribute('href');a.style.opacity='.5';a.addEventListener('click',e=>{e.preventDefault();alert('গ্রুপের আমন্ত্রণ লিংক এখনো যোগ করা হয়নি।')})}}
 setupLink('waLink',WA_GROUP_URL);setupLink('msgLink',MESSENGER_GROUP_URL);
 async function loadData(){
- const {data,error}=await db.from('attendance').select('id,name,phone,attendance_date');
+ const {data,error}=await db.from('attendance').select('id,member_name,member_code,attendance_date,fajr_time,present');
  if(error){$('todayCount').textContent='—';$('totalCount').textContent='—';$('leaderboard').innerHTML='<tr><td colspan="3">ডাটাবেস সেটআপ বাকি আছে।</td></tr>';$('participantList').innerHTML='<tr><td colspan="3">ডাটাবেস সেটআপ বাকি আছে।</td></tr>';console.warn(error);return}
  const today=localDate(), todays=data.filter(x=>x.attendance_date===today);
  $('todayCount').textContent=todays.length;$('totalCount').textContent=data.length;
- const people={};data.forEach(x=>{const k=x.phone; if(!people[k])people[k]={name:x.name,days:new Set()};people[k].days.add(x.attendance_date)});
+ const people={};data.filter(x=>x.present!==false).forEach(x=>{const k=x.member_code; if(!people[k])people[k]={name:x.member_name,days:new Set()};people[k].days.add(x.attendance_date)});
  const ranks=Object.values(people).sort((a,b)=>b.days.size-a.days.size);
  $('streakCount').textContent=ranks.filter(p=>p.days.size>=3).length;
  $('leaderboard').innerHTML=ranks.slice(0,10).map((p,i)=>'<tr><td>'+(i+1)+'</td><td>'+escapeHtml(p.name)+'</td><td>'+p.days.size+'</td></tr>').join('')||'<tr><td colspan="3">এখনো কেউ উপস্থিতি জমা দেননি।</td></tr>';
- const latest={};data.forEach(x=>{if(!latest[x.phone]||x.attendance_date>latest[x.phone].attendance_date)latest[x.phone]=x});
- $('participantList').innerHTML=Object.values(latest).sort((a,b)=>a.name.localeCompare(b.name,'bn')).map(x=>'<tr><td>'+escapeHtml(x.name)+'</td><td>'+escapeHtml(x.phone)+'</td><td>'+escapeHtml(x.attendance_date)+'</td></tr>').join('')||'<tr><td colspan="3">এখনো কেউ নিবন্ধন করেননি।</td></tr>';
+ const latest={};data.forEach(x=>{if(!latest[x.member_code]||x.attendance_date>latest[x.member_code].attendance_date)latest[x.member_code]=x});
+ $('participantList').innerHTML=Object.values(latest).sort((a,b)=>a.member_name.localeCompare(b.member_name,'bn')).map(x=>'<tr><td>'+escapeHtml(x.member_name)+'</td><td>'+escapeHtml(x.member_code)+'</td><td>'+escapeHtml(x.attendance_date)+'</td></tr>').join('')||'<tr><td colspan="3">এখনো কেউ নিবন্ধন করেননি।</td></tr>';
 }
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 $('attendanceForm').addEventListener('submit',async e=>{
  e.preventDefault();const name=$('name').value.trim(),phone=$('phone').value.trim().replace(/\s+/g,'');
  if(!name||!phone)return;
  $('submitBtn').disabled=true;$('message').textContent='জমা হচ্ছে…';
- const {error}=await db.from('attendance').insert({name,phone,attendance_date:localDate()});
+ const {data:existing,error:checkError}=await db.from('attendance').select('id').eq('member_code',phone).eq('attendance_date',localDate()).limit(1);
+ if(checkError){$('message').textContent='ডাটাবেস পড়তে সমস্যা হয়েছে।';$('submitBtn').disabled=false;return}
+ if(existing&&existing.length){$('message').textContent='আজকের উপস্থিতি আগে জমা হয়েছে।';$('submitBtn').disabled=false;return}
+ const now=new Date();const fajrTime=[now.getHours(),now.getMinutes(),now.getSeconds()].map(v=>String(v).padStart(2,'0')).join(':');
+ const {error}=await db.from('attendance').insert({member_name:name,member_code:phone,attendance_date:localDate(),fajr_time:fajrTime,present:true});
  if(error){$('message').textContent=error.code==='23505'?'আজকের উপস্থিতি আগে জমা হয়েছে।':'জমা হয়নি—ডাটাবেস সেটআপ বা সংযোগ পরীক্ষা করতে হবে।';console.error(error)}
  else{$('message').textContent='আলহামদুলিল্লাহ! উপস্থিতি জমা হয়েছে।';$('attendanceForm').reset();await loadData()}
  $('submitBtn').disabled=false;
