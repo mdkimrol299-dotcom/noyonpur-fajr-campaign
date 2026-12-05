@@ -10,7 +10,7 @@
 header{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(90deg,rgba(3,43,32,.88),rgba(5,73,51,.58)),url("https://images.pexels.com/photos/31826215/pexels-photo-31826215.jpeg?auto=compress&cs=tinysrgb&w=1800") center 48%/cover no-repeat;color:white;padding:58px 18px 82px;text-align:center}header:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,rgba(225,239,226,.12),transparent 55%);backdrop-filter:blur(1px)}header .wrap{position:relative}header h1{text-shadow:0 3px 16px #001e16aa}header p{text-shadow:0 2px 10px #001e16aa}
 .wrap{max-width:960px;margin:auto;padding:0 16px}h1{font-size:clamp(27px,6vw,42px);margin:8px 0}header p{margin:8px auto;max-width:620px;line-height:1.8;color:#e2f4e9}
 .pill{display:inline-block;border:1px solid #ffffff66;border-radius:30px;padding:6px 13px;font-size:13px}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:-30px auto 22px;position:relative}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:-30px auto 22px;position:relative}
 .stat,.panel{background:white;border-radius:18px;padding:18px;box-shadow:0 7px 24px #164b3010;border:1px solid #e4eee7}
 .stat{text-align:center}.num{font-size:30px;font-weight:800;color:var(--green)}.stat small{color:var(--muted)}
 main{padding-bottom:45px}.panel{margin:14px 0;padding:20px}.panel h2{font-size:20px;margin:0 0 14px;color:var(--deep)}
@@ -21,7 +21,7 @@ table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:10px 7px
 .links{display:grid;grid-template-columns:1fr 1fr;gap:14px}.links a{display:flex;align-items:center;justify-content:center;gap:10px;min-height:76px;padding:16px;border-radius:16px;text-decoration:none;font-weight:800;font-size:17px;box-shadow:0 7px 18px #123b241c;transition:transform .15s,box-shadow .15s}.links a:hover{transform:translateY(-2px);box-shadow:0 10px 24px #123b2428}.links a.wa{background:linear-gradient(135deg,#20c96b,#0b9651);color:white}.links a.ms{background:linear-gradient(135deg,#168bf5,#7655e9);color:white}.social-icon{width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;background:#ffffff2b;font-size:20px}@media(max-width:480px){.links{grid-template-columns:1fr}.links a{min-height:64px}}
 #message{margin-top:10px;font-size:14px}.media-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}.media-list img,.media-list video{width:100%;border-radius:12px}
 footer{text-align:center;color:var(--muted);padding:20px;font-size:13px}
-@media(max-width:600px){.stats{grid-template-columns:1fr 1fr}.stat:last-child{grid-column:1/-1}.grid{grid-template-columns:1fr}.panel{padding:16px}}
+@media(max-width:600px){.stats{grid-template-columns:1fr 1fr}.stat:last-child{grid-column:auto}.grid{grid-template-columns:1fr}.panel{padding:16px}}
 </style>
 </head>
 <body>
@@ -29,14 +29,13 @@ footer{text-align:center;color:var(--muted);padding:20px;font-size:13px}
 <main class="wrap">
 <section class="stats">
 <div class="stat"><div class="num" id="todayCount">—</div><small>আজকের অংশগ্রহণ</small></div>
-<div class="stat"><div class="num" id="totalCount">—</div><small>মোট নিবন্ধিত অংশগ্রহণ</small></div>
-<div class="stat"><div class="num" id="streakCount">—</div><small>নিয়মিত অংশগ্রহণকারী</small></div>
+<div class="stat"><div class="num" id="totalCount">—</div><small>সর্বমোট সদস্য</small></div>
 </section>
 <div class="grid">
-<section class="panel"><h2>🌅 আজকের নামাজের উপস্থিতি</h2><p>নির্বাচিত ওয়াক্তের নামাজ আদায়ের পর নিজের নাম, মোবাইল নম্বর ও সময় দিয়ে উপস্থিতি জানান। প্রতিটি ওয়াক্তে প্রতিদিন একবার জমা দেওয়া যাবে।</p>
-<form id="attendanceForm"><label for="name">আপনার নাম</label><input id="name" maxlength="80" required placeholder="সম্পূর্ণ নাম"><label for="phone">মোবাইল নম্বর</label><input id="phone" inputmode="tel" maxlength="20" required placeholder="01XXXXXXXXX"><label for="prayer">কোন ওয়াক্তের নামাজ?</label><select id="prayer" required><option value="ফজর">ফজর</option><option value="যোহর">যোহর</option><option value="আসর">আসর</option><option value="মাগরিব">মাগরিব</option><option value="এশা">এশা</option></select><label for="prayerTime">নামাজ আদায়ের সময়</label><input id="prayerTime" type="time" required><label style="font-weight:500"><input id="consent" type="checkbox" required style="width:auto"> আমার নাম ও মোবাইল নম্বর এই ওয়েবসাইটে সবার দেখার জন্য প্রকাশে সম্মতি দিচ্ছি।</label><button id="submitBtn">উপস্থিতি জমা দিন</button><div id="message" role="status"></div></form>
-<p class="muted">জমা দেওয়া নাম ও নম্বর প্রকাশ্য তালিকায় দেখা যাবে।</p></section>
-<section class="panel"><h2>🏆 নিয়মিত অংশগ্রহণের তালিকা</h2><p class="muted">যারা বেশি দিন ফজরের উপস্থিতি জমা দিয়েছেন, তারা তালিকার উপরে থাকবেন।</p><div style="overflow:auto"><table><thead><tr><th>অবস্থান</th><th>নাম</th><th>দিন</th></tr></thead><tbody id="leaderboard"><tr><td colspan="4">তথ্য লোড হচ্ছে…</td></tr></tbody></table></div></section>
+<section class="panel"><h2>🌅 আজকের নামাজের উপস্থিতি</h2><p>শুধু আপনার নাম ও নামাজের ওয়াক্ত নির্বাচন করলেই হবে। মোবাইল নম্বর ও সময় দেওয়া ঐচ্ছিক।</p>
+<form id="attendanceForm"><label for="name">আপনার নাম</label><input id="name" maxlength="80" required placeholder="সম্পূর্ণ নাম"><label for="phone">মোবাইল নম্বর (ঐচ্ছিক)</label><input id="phone" inputmode="tel" maxlength="20" placeholder="ইচ্ছা হলে নম্বর দিন"><label for="prayer">কোন ওয়াক্তের নামাজ?</label><select id="prayer" required><option value="ফজর">ফজর</option><option value="যোহর">যোহর</option><option value="আসর">আসর</option><option value="মাগরিব">মাগরিব</option><option value="এশা">এশা</option></select><label for="prayerTime">নামাজ আদায়ের সময় (ঐচ্ছিক)</label><input id="prayerTime" type="time"><button id="submitBtn">উপস্থিতি জমা দিন</button><div id="message" role="status"></div></form>
+<p class="muted">মোবাইল নম্বর না দিলেও অংশগ্রহণ জমা দিতে পারবেন।</p></section>
+
 </div>
 <section class="panel"><h2>📋 অংশগ্রহণকারীদের প্রকাশ্য তালিকা</h2><p class="muted">নাম ও মোবাইল নম্বর অংশগ্রহণকারীর সম্মতিতে প্রকাশ করা হবে।</p><div style="overflow:auto"><table><thead><tr><th>নাম</th><th>মোবাইল নম্বর</th><th>ওয়াক্ত</th><th>তারিখ</th></tr></thead><tbody id="participantList"><tr><td colspan="3">তথ্য লোড হচ্ছে…</td></tr></tbody></table></div></section>
 <section class="panel"><h2>🤝 আমাদের সঙ্গে যুক্ত হোন</h2><div class="links"><a class="wa" id="waLink" href="#" target="_blank" rel="noopener"><span class="social-icon">◉</span><span>WhatsApp গ্রুপে যোগ দিন</span></a><a class="ms" id="msgLink" href="#" target="_blank" rel="noopener"><span class="social-icon">➤</span><span>Messenger গ্রুপে যোগ দিন</span></a></div><p class="muted">ক্যাম্পেইনের খবর, আলোচনা ও আপডেট পেতে আমাদের গ্রুপে যুক্ত হোন।</p></section>
@@ -54,26 +53,24 @@ function setupLink(id,url){const a=$(id);if(url){a.href=url;a.target='_blank'}el
 setupLink('waLink',WA_GROUP_URL);setupLink('msgLink',MESSENGER_GROUP_URL);
 async function loadData(){
  const {data,error}=await db.from('attendance').select('id,member_name,member_code,attendance_date,fajr_time,present,prayer_name');
- if(error){$('todayCount').textContent='—';$('totalCount').textContent='—';$('leaderboard').innerHTML='<tr><td colspan="3">ডাটাবেসে সংযোগ হচ্ছে না।</td></tr>';$('participantList').innerHTML='<tr><td colspan="4">ডাটাবেসে সংযোগ হচ্ছে না।</td></tr>';console.warn('Supabase attendance query failed:',error);return}
+ if(error){$('todayCount').textContent='—';$('totalCount').textContent='—';$('participantList').innerHTML='<tr><td colspan="4">ডাটাবেসে সংযোগ হচ্ছে না।</td></tr>';console.warn('Supabase attendance query failed:',error);return}
  const today=localDate(), todays=data.filter(x=>x.attendance_date===today);
- $('todayCount').textContent=todays.length;$('totalCount').textContent=data.length;
- const people={};data.filter(x=>x.present!==false).forEach(x=>{const k=x.member_code; if(!people[k])people[k]={name:x.member_name,days:new Set()};people[k].days.add(x.attendance_date)});
- const ranks=Object.values(people).sort((a,b)=>b.days.size-a.days.size);
- $('streakCount').textContent=ranks.filter(p=>p.days.size>=3).length;
- $('leaderboard').innerHTML=ranks.slice(0,10).map((p,i)=>'<tr><td>'+(i+1)+'</td><td>'+escapeHtml(p.name)+'</td><td>'+p.days.size+'</td></tr>').join('')||'<tr><td colspan="3">এখনো কেউ উপস্থিতি জমা দেননি।</td></tr>';
+ $('todayCount').textContent=todays.length;$('totalCount').textContent=new Set(data.map(x=>x.member_code)).size;
  const latest={};data.forEach(x=>{if(!latest[x.member_code]||x.attendance_date>latest[x.member_code].attendance_date)latest[x.member_code]=x});
- $('participantList').innerHTML=Object.values(latest).sort((a,b)=>a.member_name.localeCompare(b.member_name,'bn')).map(x=>'<tr><td>'+escapeHtml(x.member_name)+'</td><td>'+escapeHtml(x.member_code)+'</td><td>'+escapeHtml(x.prayer_name||'ফজর')+'</td><td>'+escapeHtml(x.attendance_date)+'</td></tr>').join('')||'<tr><td colspan="4">এখনো কেউ নিবন্ধন করেননি।</td></tr>';
+ $('participantList').innerHTML=Object.values(latest).sort((a,b)=>a.member_name.localeCompare(b.member_name,'bn')).map(x=>'<tr><td>'+escapeHtml(x.member_name)+'</td><td>'+escapeHtml(String(x.member_code).startsWith('name:')?'':x.member_code)+'</td><td>'+escapeHtml(x.prayer_name||'ফজর')+'</td><td>'+escapeHtml(x.attendance_date)+'</td></tr>').join('')||'<tr><td colspan="4">এখনো কেউ নিবন্ধন করেননি।</td></tr>';
 }
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 $('attendanceForm').addEventListener('submit',async e=>{
  e.preventDefault();const name=$('name').value.trim(),phone=$('phone').value.trim().replace(/\s+/g,'');
- if(!name||!phone)return;
+ if(!name)return;
+ // নম্বর না দিলে নামভিত্তিক সদস্য-কোড ব্যবহার করা হবে।
  $('submitBtn').disabled=true;$('message').textContent='জমা হচ্ছে…';
- const prayer=$('prayer').value, prayerTime=$('prayerTime').value;
- const {data:existing,error:checkError}=await db.from('attendance').select('id').eq('member_code',phone).eq('attendance_date',localDate()).eq('prayer_name',prayer).limit(1);
+ const prayer=$('prayer').value, prayerTime=$('prayerTime').value || null;
+ const memberCode=phone || ('name:'+name.toLocaleLowerCase('bn-BD'));
+ const {data:existing,error:checkError}=await db.from('attendance').select('id').eq('member_code',memberCode).eq('attendance_date',localDate()).eq('prayer_name',prayer).limit(1);
  if(checkError){$('message').textContent='ডাটাবেস পড়তে সমস্যা হয়েছে।';$('submitBtn').disabled=false;return}
  if(existing&&existing.length){$('message').textContent='এই ওয়াক্তের উপস্থিতি আজ আগে জমা হয়েছে।';$('submitBtn').disabled=false;return}
- const {error}=await db.from('attendance').insert({member_name:name,member_code:phone,attendance_date:localDate(),fajr_time:prayerTime,present:true,prayer_name:prayer});
+ const {error}=await db.from('attendance').insert({member_name:name,member_code:memberCode,attendance_date:localDate(),fajr_time:prayerTime,present:true,prayer_name:prayer});
  if(error){$('message').textContent=error.code==='23505'?'আজকের উপস্থিতি আগে জমা হয়েছে।':'জমা হয়নি—ডাটাবেস সেটআপ বা সংযোগ পরীক্ষা করতে হবে।';console.error(error)}
  else{$('message').textContent='আলহামদুলিল্লাহ! উপস্থিতি জমা হয়েছে।';$('attendanceForm').reset();await loadData()}
  $('submitBtn').disabled=false;
