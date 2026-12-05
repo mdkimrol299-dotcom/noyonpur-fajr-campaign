@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>নয়নপুর ফজর ক্যাম্পেইন</title>
+<meta name="description" content="নিয়মিত ফজরের নামাজে উৎসাহিত হই, সবাই মিলে এগিয়ে যাই">
+<style>
+:root{--green:#087b50;--deep:#064b36;--gold:#f3c969;--ink:#17352a;--muted:#668075;--paper:#f5faf6}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans Bengali",sans-serif}
+header{background:linear-gradient(135deg,#063f2e,#0b8b5a);color:white;padding:34px 18px 58px;text-align:center}
+.wrap{max-width:960px;margin:auto;padding:0 16px}h1{font-size:clamp(27px,6vw,42px);margin:8px 0}header p{margin:8px auto;max-width:620px;line-height:1.8;color:#e2f4e9}
+.pill{display:inline-block;border:1px solid #ffffff66;border-radius:30px;padding:6px 13px;font-size:13px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:-30px auto 22px;position:relative}
+.stat,.panel{background:white;border-radius:18px;padding:18px;box-shadow:0 7px 24px #164b3010;border:1px solid #e4eee7}
+.stat{text-align:center}.num{font-size:30px;font-weight:800;color:var(--green)}.stat small{color:var(--muted)}
+main{padding-bottom:45px}.panel{margin:14px 0;padding:20px}.panel h2{font-size:20px;margin:0 0 14px;color:var(--deep)}
+label{display:block;font-weight:650;margin:12px 0 6px}input,textarea,select{width:100%;padding:13px;border:1px solid #cfdfd4;border-radius:11px;font:inherit;background:#fff}
+button,.link{display:inline-block;background:var(--green);color:white;border:0;border-radius:11px;padding:12px 18px;font:inherit;font-weight:700;text-decoration:none;cursor:pointer;margin-top:12px}
+button:disabled{opacity:.6}.muted{color:var(--muted);font-size:13px;line-height:1.7}.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:10px 7px;border-bottom:1px solid #e8f0ea}th{color:var(--muted);font-size:13px}
+.links{display:flex;flex-wrap:wrap;gap:10px}.links a{background:#eaf5ee;color:var(--deep);padding:12px 15px;border-radius:12px;text-decoration:none;font-weight:700}
+#message{margin-top:10px;font-size:14px}.media-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}.media-list img,.media-list video{width:100%;border-radius:12px}
+footer{text-align:center;color:var(--muted);padding:20px;font-size:13px}
+@media(max-width:600px){.stats{grid-template-columns:1fr 1fr}.stat:last-child{grid-column:1/-1}.grid{grid-template-columns:1fr}.panel{padding:16px}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><span class="pill">নয়নপুরের সম্মিলিত উদ্যোগ</span><h1>নয়নপুর ফজর ক্যাম্পেইন</h1><p>নিয়মিত ফজরের নামাজে উৎসাহিত হই, সবাই মিলে এগিয়ে যাই</p><p><strong>ফজরের সময়েই ফজরের ইবাদত</strong> — স্থানীয় মসজিদের জামাতের সময় অনুসরণ করুন।</p></div></header>
+<main class="wrap">
+<section class="stats">
+<div class="stat"><div class="num" id="todayCount">—</div><small>আজকের অংশগ্রহণ</small></div>
+<div class="stat"><div class="num" id="totalCount">—</div><small>মোট নিবন্ধিত অংশগ্রহণ</small></div>
+<div class="stat"><div class="num" id="streakCount">—</div><small>নিয়মিত অংশগ্রহণকারী</small></div>
+</section>
+<div class="grid">
+<section class="panel"><h2>🌅 আজকের ফজর উপস্থিতি</h2><p>আজকের ফজরের নামাজ আদায়ের পর নিজের নাম ও মোবাইল নম্বর দিয়ে উপস্থিতি জানান। প্রতিদিন একবার জমা দেওয়া যাবে।</p>
+<form id="attendanceForm"><label for="name">আপনার নাম</label><input id="name" maxlength="80" required placeholder="সম্পূর্ণ নাম"><label for="phone">মোবাইল নম্বর</label><input id="phone" inputmode="tel" maxlength="20" required placeholder="01XXXXXXXXX"><label style="font-weight:500"><input id="consent" type="checkbox" required style="width:auto"> আমার নাম ও মোবাইল নম্বর এই ওয়েবসাইটে সবার দেখার জন্য প্রকাশে সম্মতি দিচ্ছি।</label><button id="submitBtn">উপস্থিতি জমা দিন</button><div id="message" role="status"></div></form>
+<p class="muted">জমা দেওয়া নাম ও নম্বর প্রকাশ্য তালিকায় দেখা যাবে।</p></section>
+<section class="panel"><h2>🏆 নিয়মিত অংশগ্রহণের তালিকা</h2><p class="muted">যারা বেশি দিন ফজরের উপস্থিতি জমা দিয়েছেন, তারা তালিকার উপরে থাকবেন।</p><div style="overflow:auto"><table><thead><tr><th>অবস্থান</th><th>নাম</th><th>দিন</th></tr></thead><tbody id="leaderboard"><tr><td colspan="3">তথ্য লোড হচ্ছে…</td></tr></tbody></table></div></section>
+</div>
+<section class="panel"><h2>🤝 আমাদের সঙ্গে যুক্ত হোন</h2><div class="links"><a id="waLink" href="#" target="_blank" rel="noopener">WhatsApp গ্রুপ</a><a id="msgLink" href="#" target="_blank" rel="noopener">Messenger গ্রুপ</a></div><p class="muted">গ্রুপের আসল আমন্ত্রণ-লিংক যোগ না হওয়া পর্যন্ত এই বোতামগুলো সক্রিয় হবে না।</p></section>
+<section class="panel"><h2>📷 ছবি ও ভিডিও গ্যালারি</h2><p>ক্যাম্পেইনের ছবি বা ভিডিও শেয়ার করুন। আপলোডের আগে যেন অন্যের গোপনীয়তা ও সম্মতি রক্ষা করা হয়।</p><form id="mediaForm"><label for="mediaFile">ছবি অথবা ভিডিও নির্বাচন করুন</label><input id="mediaFile" type="file" accept="image/*,video/*" required><button>আপলোড করুন</button><div id="mediaMessage" class="muted"></div></form><div id="gallery" class="media-list"></div></section>
+</main><footer>নয়নপুর ফজর ক্যাম্পেইন · সবাই মিলে এগিয়ে যাই</footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const SUPABASE_URL='https://ipyfllpxhmbflxdxkkil.supabase.co';
+const SUPABASE_KEY='sb_publishable_C6ZjC0KrgD8IzZyEOmuTDg_Z4';
+const WA_GROUP_URL='', MESSENGER_GROUP_URL='';
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+const $=id=>document.getElementById(id);
+function localDate(){const d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')}
+function setupLink(id,url){const a=$(id);if(url){a.href=url;a.target='_blank'}else{a.removeAttribute('href');a.style.opacity='.5';a.addEventListener('click',e=>{e.preventDefault();alert('গ্রুপের আমন্ত্রণ লিংক এখনো যোগ করা হয়নি।')})}}
+setupLink('waLink',WA_GROUP_URL);setupLink('msgLink',MESSENGER_GROUP_URL);
+async function loadData(){
+ const {data,error}=await db.from('attendance').select('id,name,phone,attendance_date');
+ if(error){$('todayCount').textContent='—';$('totalCount').textContent='—';$('leaderboard').innerHTML='<tr><td colspan="3">ডাটাবেস প্রস্তুত হলে এখানে তালিকা দেখা যাবে।</td></tr>';console.warn(error);return}
+ const today=localDate(), todays=data.filter(x=>x.attendance_date===today);
+ $('todayCount').textContent=todays.length;$('totalCount').textContent=data.length;
+ const people={};data.forEach(x=>{const k=x.phone; if(!people[k])people[k]={name:x.name,days:new Set()};people[k].days.add(x.attendance_date)});
+ const ranks=Object.values(people).sort((a,b)=>b.days.size-a.days.size);
+ $('streakCount').textContent=ranks.filter(p=>p.days.size>=3).length;
+ $('leaderboard').innerHTML=ranks.slice(0,10).map((p,i)=>'<tr><td>'+(i+1)+'</td><td>'+escapeHtml(p.name)+'</td><td>'+p.days.size+'</td></tr>').join('')||'<tr><td colspan="3">এখনো কেউ উপস্থিতি জমা দেননি।</td></tr>';
+ $('publicList')?.remove();
+}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+$('attendanceForm').addEventListener('submit',async e=>{
+ e.preventDefault();const name=$('name').value.trim(),phone=$('phone').value.trim().replace(/\s+/g,'');
+ if(!name||!phone)return;
+ $('submitBtn').disabled=true;$('message').textContent='জমা হচ্ছে…';
+ const {error}=await db.from('attendance').insert({name,phone,attendance_date:localDate()});
+ if(error){$('message').textContent=error.code==='23505'?'আজকের উপস্থিতি আগে জমা হয়েছে।':'জমা হয়নি—ডাটাবেস সেটআপ বা সংযোগ পরীক্ষা করতে হবে।';console.error(error)}
+ else{$('message').textContent='আলহামদুলিল্লাহ! উপস্থিতি জমা হয়েছে।';$('attendanceForm').reset();await loadData()}
+ $('submitBtn').disabled=false;
+});
+async function loadGallery(){const {data,error}=await db.storage.from('campaign-media').list('',{limit:30,sortBy:{column:'created_at',order:'desc'}});if(error)return;
+ $('gallery').innerHTML='';for(const f of data){const {data:u}=db.storage.from('campaign-media').getPublicUrl(f.name);const isVideo=/\.(mp4|webm|mov)$/i.test(f.name);const el=document.createElement(isVideo?'video':'img');el.src=u.publicUrl;if(isVideo)el.controls=true;else el.alt='ক্যাম্পেইনের ছবি';$('gallery').appendChild(el)}
+}
+$('mediaForm').addEventListener('submit',async e=>{e.preventDefault();const f=$('mediaFile').files[0];if(!f)return;$('mediaMessage').textContent='আপলোড হচ্ছে…';const safe=f.name.replace(/[^a-zA-Z0-9._-]/g,'_');const path=Date.now()+'_'+safe;const {error}=await db.storage.from('campaign-media').upload(path,f,{upsert:false});$('mediaMessage').textContent=error?'আপলোড হয়নি—Storage bucket ও permission সেটআপ দরকার।':'আপলোড সফল হয়েছে।';if(!error){e.target.reset();loadGallery()}});
+loadData();loadGallery();
+</script></body></html>
