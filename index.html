@@ -7,7 +7,7 @@
 <style>
 :root{--green:#087b50;--deep:#064b36;--gold:#f3c969;--ink:#17352a;--muted:#668075;--paper:#f5faf6}
 *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans Bengali",sans-serif}
-header{background:linear-gradient(135deg,#063f2e,#0b8b5a);color:white;padding:34px 18px 58px;text-align:center}
+header{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(90deg,rgba(3,43,32,.88),rgba(5,73,51,.58)),url("https://images.pexels.com/photos/31826215/pexels-photo-31826215.jpeg?auto=compress&cs=tinysrgb&w=1800") center 48%/cover no-repeat;color:white;padding:58px 18px 82px;text-align:center}header:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,rgba(225,239,226,.12),transparent 55%);backdrop-filter:blur(1px)}header .wrap{position:relative}header h1{text-shadow:0 3px 16px #001e16aa}header p{text-shadow:0 2px 10px #001e16aa}
 .wrap{max-width:960px;margin:auto;padding:0 16px}h1{font-size:clamp(27px,6vw,42px);margin:8px 0}header p{margin:8px auto;max-width:620px;line-height:1.8;color:#e2f4e9}
 .pill{display:inline-block;border:1px solid #ffffff66;border-radius:30px;padding:6px 13px;font-size:13px}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:-30px auto 22px;position:relative}
@@ -25,7 +25,7 @@ footer{text-align:center;color:var(--muted);padding:20px;font-size:13px}
 </style>
 </head>
 <body>
-<header><div class="wrap"><span class="pill">নয়নপুরের সম্মিলিত উদ্যোগ</span><h1>নয়নপুর ফজর ক্যাম্পেইন</h1><p>নিয়মিত ফজরের নামাজে উৎসাহিত হই, সবাই মিলে এগিয়ে যাই</p><p><strong>ফজরের সময়েই ফজরের ইবাদত</strong> — স্থানীয় মসজিদের জামাতের সময় অনুসরণ করুন।</p></div></header>
+<header><div class="wrap"><span class="pill">🌫️ ভোরের আলোয় একসঙ্গে</span><h1>নয়নপুর ফজর ক্যাম্পেইন</h1><p>নিয়মিত ফজরের নামাজে উৎসাহিত হই, সবাই মিলে এগিয়ে যাই</p><p><strong>চলুন, সবাই মিলে মসজিদমুখী হই</strong></p><p class="muted" style="color:#e5f4e9">ফজরের জামাতে একসঙ্গে, আল্লাহর সন্তুষ্টির পথে</p></div></header>
 <main class="wrap">
 <section class="stats">
 <div class="stat"><div class="num" id="todayCount">—</div><small>আজকের অংশগ্রহণ</small></div>
