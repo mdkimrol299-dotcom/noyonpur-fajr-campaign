@@ -43,14 +43,8 @@ table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:10px 7px
 <header><div class="wrap"><span class="pill">🌫️ ভোরের আলোয় একসঙ্গে</span><h1>নয়নপুর ফজর ক্যাম্পেইন</h1><p>নিয়মিত ফজরের নামাজে উৎসাহিত হই, সবাই মিলে এগিয়ে যাই</p><p><strong>চলুন, সবাই মিলে মসজিদমুখী হই</strong></p><p class="muted" style="color:#e5f4e9">ফজরের জামাতে একসঙ্গে, আল্লাহর সন্তুষ্টির পথে</p></div></header>
 <main class="wrap">
 <section class="stats"><div class="stat"><div class="num" id="todayCount">—</div><small>আজকের নামাজে অংশগ্রহণকারী</small></div><div class="stat"><div class="num" id="totalCount">—</div><small>মোট আলাদা সদস্য</small></div></section>
-<div class="grid">
 <section class="panel"><h2>🌅 আজকের নামাজের উপস্থিতি</h2><p>নির্বাচিত ওয়াক্তের নামাজ আদায়ের পর নিজের নাম, মোবাইল নম্বর ও সময় দিয়ে উপস্থিতি জানান। প্রতিটি ওয়াক্তে প্রতিদিন একবার জমা দেওয়া যাবে।</p>
 <form id="attendanceForm"><label for="name">আপনার নাম</label><input id="name" maxlength="80" required placeholder="সম্পূর্ণ নাম"><label for="phone">মোবাইল নম্বর</label><input id="phone" inputmode="tel" maxlength="20" required placeholder="01XXXXXXXXX"><label for="prayer">কোন ওয়াক্তের নামাজ?</label><select id="prayer" required><option value="ফজর">ফজর</option><option value="যোহর">যোহর</option><option value="আসর">আসর</option><option value="মাগরিব">মাগরিব</option><option value="এশা">এশা</option></select><label for="prayerTime">নামাজ আদায়ের সময়</label><input id="prayerTime" type="time" required><label style="font-weight:500"><input id="consent" type="checkbox" required style="width:auto"> আমার নাম ও মোবাইল নম্বর এই ওয়েবসাইটে সবার দেখার জন্য প্রকাশে সম্মতি দিচ্ছি।</label><button id="submitBtn">উপস্থিতি জমা দিন</button><div id="message" role="status"></div></form><p class="muted">জমা দেওয়া নাম ও নম্বর প্রকাশ্য তালিকায় দেখা যাবে।</p></section>
-<section class="panel"><h2>🏆 নিয়মিত অংশগ্রহণের তালিকা</h2><p class="muted">যারা বেশি দিন উপস্থিতি জমা দিয়েছেন, তারা তালিকার উপরে থাকবেন।</p><div style="overflow:auto"><table><thead><tr><th>অবস্থান</th><th>নাম</th><th>দিন</th></tr></thead><tbody id="leaderboard"><tr><td colspan="3">তথ্য লোড হচ্ছে…</td></tr></tbody></table></div></section>
-</div>
-<section class="panel"><h2>📋 অংশগ্রহণকারীদের প্রকাশ্য তালিকা</h2><p class="muted">যেকোনো নামের ওপর চাপ দিলে তারিখ ও ওয়াক্তসহ উপস্থিতির ইতিহাস দেখা যাবে।</p><div style="overflow:auto"><table><thead><tr><th>নাম</th><th>মোবাইল নম্বর</th><th>ওয়াক্ত</th><th>তারিখ</th></tr></thead><tbody id="participantList"><tr><td colspan="4">তথ্য লোড হচ্ছে…</td></tr></tbody></table></div></section>
-<section class="panel" id="historyPanel" hidden><div class="history-title"><h2 id="historyHeading">সদস্যের উপস্থিতির ইতিহাস</h2><button type="button" id="closeHistory">বন্ধ করুন</button></div><div id="memberHistory"></div></section>
-
 <section class="panel" id="contactPanel">
  <h2>📞 ফজর ক্যাম্পেইন যোগাযোগ তালিকা</h2>
  <p class="muted">যে কেউ নিজের মোবাইল নম্বর যোগ করতে পারবেন। নাম ও ছবি ঐচ্ছিক। নম্বরে চাপ দিলে ফোনের ডায়ালার খুলবে।</p>
@@ -65,6 +59,10 @@ table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:10px 7px
  <div class="history-title" style="margin-top:18px"><h3>সদস্যদের ফোন নম্বর</h3><span id="contactCount" class="muted">লোড হচ্ছে…</span></div>
  <div id="contactsGrid" class="contact-grid"><p class="muted">তথ্য লোড হচ্ছে…</p></div>
 </section>
+<section class="panel"><h2>🏆 নিয়মিত অংশগ্রহণের তালিকা</h2><p class="muted">যারা বেশি দিন উপস্থিতি জমা দিয়েছেন, তারা তালিকার উপরে থাকবেন।</p><div style="overflow:auto"><table><thead><tr><th>অবস্থান</th><th>নাম</th><th>দিন</th></tr></thead><tbody id="leaderboard"><tr><td colspan="3">তথ্য লোড হচ্ছে…</td></tr></tbody></table></div></section>
+<section class="panel"><h2>📋 অংশগ্রহণকারীদের প্রকাশ্য তালিকা</h2><p class="muted">যেকোনো নামের ওপর চাপ দিলে তারিখ ও ওয়াক্তসহ উপস্থিতির ইতিহাস দেখা যাবে।</p><div style="overflow:auto"><table><thead><tr><th>নাম</th><th>মোবাইল নম্বর</th><th>ওয়াক্ত</th><th>তারিখ</th></tr></thead><tbody id="participantList"><tr><td colspan="4">তথ্য লোড হচ্ছে…</td></tr></tbody></table></div></section>
+<section class="panel" id="historyPanel" hidden><div class="history-title"><h2 id="historyHeading">সদস্যের উপস্থিতির ইতিহাস</h2><button type="button" id="closeHistory">বন্ধ করুন</button></div><div id="memberHistory"></div></section>
+
 
 <section class="panel"><h2>🤝 আমাদের সঙ্গে যুক্ত হোন</h2><div class="links"><a class="wa" id="waLink" href="#" target="_blank" rel="noopener"><span class="social-icon">◉</span><span>WhatsApp গ্রুপে যোগ দিন</span></a><a class="ms" id="msgLink" href="#" target="_blank" rel="noopener"><span class="social-icon">➤</span><span>Messenger গ্রুপে যোগ দিন</span></a></div><p class="muted">ক্যাম্পেইনের খবর, আলোচনা ও আপডেট পেতে আমাদের গ্রুপে যুক্ত হোন।</p></section>
 
@@ -154,13 +152,12 @@ function showCampaignPhoto(next){
  [...$('photoDots').children].forEach((dot,i)=>dot.classList.toggle('active',i===next));
  $('photoCaption').textContent='স্মৃতি '+(next+1)+' / '+campaignPhotos.length+' · সবাই মিলে এগিয়ে যাই';
  photoIndex=next;photoStartedAt=Date.now();$('photoProgress').style.transition='none';$('photoProgress').style.width='0%';
- requestAnimationFrame(()=>{ $('photoProgress').style.transition='width 6s linear';$('photoProgress').style.width='100%'; });
+ requestAnimationFrame(()=>{ $('photoProgress').style.transition='width 4.5s linear';$('photoProgress').style.width='100%'; });
 }
 function startCampaignSlideshow(){
  const stage=$('photoStage'),dots=$('photoDots');
- campaignPhotos.forEach((src,i)=>{const img=document.createElement('img');img.src=src;img.alt='নয়নপুর ফজর ক্যাম্পেইনের দলীয় ছবি '+(i+1);img.loading=i<2?'eager':'lazy';img.decoding='async';stage.appendChild(img);const dot=document.createElement('button');dot.type='button';dot.setAttribute('aria-label','ছবি '+(i+1));dot.addEventListener('click',()=>{clearInterval(photoTimer);showCampaignPhoto(i);photoTimer=setInterval(()=>showCampaignPhoto((photoIndex+1)%campaignPhotos.length),6000)});dots.appendChild(dot)});
- showCampaignPhoto(0);photoTimer=setInterval(()=>showCampaignPhoto((photoIndex+1)%campaignPhotos.length),6000);
- document.addEventListener('visibilitychange',()=>{if(document.hidden){clearInterval(photoTimer)}else{clearInterval(photoTimer);showCampaignPhoto((photoIndex+1)%campaignPhotos.length);photoTimer=setInterval(()=>showCampaignPhoto((photoIndex+1)%campaignPhotos.length),6000)}});
+ campaignPhotos.forEach((src,i)=>{const img=document.createElement('img');img.src=src;img.alt='নয়নপুর ফজর ক্যাম্পেইনের দলীয় ছবি '+(i+1);img.loading='eager';img.decoding='async';stage.appendChild(img);const dot=document.createElement('button');dot.type='button';dot.setAttribute('aria-label','ছবি '+(i+1));dot.addEventListener('click',()=>{clearInterval(photoTimer);showCampaignPhoto(i);photoTimer=setInterval(()=>showCampaignPhoto((photoIndex+1)%campaignPhotos.length),4500)});dots.appendChild(dot)});
+ showCampaignPhoto(0);photoTimer=setInterval(()=>showCampaignPhoto((photoIndex+1)%campaignPhotos.length),4500);
 }
 startCampaignSlideshow();
 </script></body></html>
