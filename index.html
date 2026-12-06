@@ -23,6 +23,20 @@ table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:10px 7px
 .contact-card img,.contact-avatar{width:64px;height:64px;flex:0 0 64px;border-radius:50%;object-fit:cover;background:#e5f1e8;display:flex;align-items:center;justify-content:center;font-size:27px;color:#087b50}
 .contact-info{min-width:0;flex:1}.contact-info strong{display:block;overflow-wrap:anywhere}.contact-phone{font-size:13px;color:#668075;margin-top:3px}
 .contact-actions{display:flex;gap:6px;flex-wrap:wrap}.contact-actions a,.contact-actions button{font-size:13px;padding:7px 10px;margin-top:8px}.contact-actions a{background:#087b50;color:white;border-radius:9px;text-decoration:none;font-weight:700}.contact-actions button{background:#e8f3ec;color:#075b38}
+
+/* Noyonpur photo showcase */
+.photo-showcase{position:relative;overflow:hidden;border-radius:20px;background:#082f24;color:#fff;min-height:240px;box-shadow:0 14px 36px #082f2425}
+.photo-showcase .showcase-head{padding:18px 18px 8px;text-align:center;position:relative;z-index:2}
+.photo-showcase .showcase-head h2{color:#fff;margin:0 0 5px}
+.photo-showcase .showcase-head p{color:#d5eee0;margin:0;font-size:13px}
+.photo-stage{position:relative;margin:12px auto 0;width:min(100%,820px);height:clamp(220px,62vw,470px);overflow:hidden;background:#061e18}
+.photo-stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transform:translateX(9%) scale(.98);transition:opacity .75s ease,transform .9s cubic-bezier(.2,.75,.25,1);padding:8px}
+.photo-stage img.active{opacity:1;transform:translateX(0) scale(1)}
+.photo-stage img.exit-left{opacity:0;transform:translateX(-9%) scale(.98)}
+.photo-progress{height:4px;background:#ffffff30}.photo-progress span{display:block;height:100%;width:0;background:#f3c969;transition:width .25s linear}
+.photo-caption{text-align:center;padding:10px 12px 16px;color:#f6e7b6;font-size:13px}
+.photo-dots{display:flex;justify-content:center;gap:7px;padding:0 0 16px}.photo-dots button{width:7px;height:7px;padding:0;margin:0;border-radius:50%;background:#ffffff60;min-width:7px}.photo-dots button.active{background:#f3c969;transform:scale(1.35)}
+@media(prefers-reduced-motion:reduce){.photo-stage img{transition:none}}
 </style>
 </head>
 <body>
@@ -53,6 +67,16 @@ table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:10px 7px
 </section>
 
 <section class="panel"><h2>🤝 আমাদের সঙ্গে যুক্ত হোন</h2><div class="links"><a class="wa" id="waLink" href="#" target="_blank" rel="noopener"><span class="social-icon">◉</span><span>WhatsApp গ্রুপে যোগ দিন</span></a><a class="ms" id="msgLink" href="#" target="_blank" rel="noopener"><span class="social-icon">➤</span><span>Messenger গ্রুপে যোগ দিন</span></a></div><p class="muted">ক্যাম্পেইনের খবর, আলোচনা ও আপডেট পেতে আমাদের গ্রুপে যুক্ত হোন।</p></section>
+
+<section class="panel" id="campaignPhotoShowcase">
+ <div class="photo-showcase">
+  <div class="showcase-head"><h2>🌅 আমাদের ফজর ক্যাম্পেইনের স্মৃতি</h2><p>নয়নপুরের সবাই মিলে, একসঙ্গে এগিয়ে চলি</p></div>
+  <div class="photo-stage" id="photoStage" aria-label="ক্যাম্পেইনের ছবির স্লাইডশো"></div>
+  <div class="photo-progress"><span id="photoProgress"></span></div>
+  <div class="photo-caption" id="photoCaption">আমাদের একসঙ্গে পথচলার কিছু মুহূর্ত</div>
+  <div class="photo-dots" id="photoDots" aria-label="ছবি নির্বাচন"></div>
+ </div>
+</section>
 <section class="panel"><h2>📷 ছবি ও ভিডিও গ্যালারি</h2><p>ক্যাম্পেইনের ছবি বা ভিডিও শেয়ার করুন। আপলোডের আগে যেন অন্যের গোপনীয়তা ও সম্মতি রক্ষা করা হয়।</p><form id="mediaForm"><label for="mediaFile">ছবি অথবা ভিডিও নির্বাচন করুন</label><input id="mediaFile" type="file" accept="image/*,video/*" required><button>আপলোড করুন</button><div id="mediaMessage" class="muted"></div></form><div id="gallery" class="media-list"></div></section>
 </main><footer>নয়নপুর ফজর ক্যাম্পেইন · সবাই মিলে এগিয়ে যাই</footer>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -116,4 +140,27 @@ $('contactForm').addEventListener('submit',async e=>{
  $('contactForm').reset();$('contactMessage').textContent='ধন্যবাদ! আপনার নম্বর তালিকায় যোগ হয়েছে।';await loadContacts();
 });
 loadContacts();
+
+// Automatic, face-friendly photo slideshow. Images are kept uncropped (object-fit:contain).
+const campaignPhotos=[
+ 'site-gallery/day-gallery-1.jpg','site-gallery/day-gallery-2.jpg',
+ 'site-gallery/day-gallery-3.jpg','site-gallery/day-gallery-4.jpg',
+ 'site-gallery/day-gallery-5.jpg','site-gallery/day-gallery-6.jpg'
+];
+let photoIndex=0,photoTimer=null,photoProgressTimer=null,photoStartedAt=0;
+function showCampaignPhoto(next){
+ const imgs=[...$('photoStage').querySelectorAll('img')];
+ imgs.forEach((img,i)=>{img.classList.toggle('active',i===next);img.classList.toggle('exit-left',i!==next)});
+ [...$('photoDots').children].forEach((dot,i)=>dot.classList.toggle('active',i===next));
+ $('photoCaption').textContent='স্মৃতি '+(next+1)+' / '+campaignPhotos.length+' · সবাই মিলে এগিয়ে যাই';
+ photoIndex=next;photoStartedAt=Date.now();$('photoProgress').style.transition='none';$('photoProgress').style.width='0%';
+ requestAnimationFrame(()=>{ $('photoProgress').style.transition='width 6s linear';$('photoProgress').style.width='100%'; });
+}
+function startCampaignSlideshow(){
+ const stage=$('photoStage'),dots=$('photoDots');
+ campaignPhotos.forEach((src,i)=>{const img=document.createElement('img');img.src=src;img.alt='নয়নপুর ফজর ক্যাম্পেইনের দলীয় ছবি '+(i+1);img.loading=i<2?'eager':'lazy';img.decoding='async';stage.appendChild(img);const dot=document.createElement('button');dot.type='button';dot.setAttribute('aria-label','ছবি '+(i+1));dot.addEventListener('click',()=>{clearInterval(photoTimer);showCampaignPhoto(i);photoTimer=setInterval(()=>showCampaignPhoto((photoIndex+1)%campaignPhotos.length),6000)});dots.appendChild(dot)});
+ showCampaignPhoto(0);photoTimer=setInterval(()=>showCampaignPhoto((photoIndex+1)%campaignPhotos.length),6000);
+ document.addEventListener('visibilitychange',()=>{if(document.hidden){clearInterval(photoTimer)}else{clearInterval(photoTimer);showCampaignPhoto((photoIndex+1)%campaignPhotos.length);photoTimer=setInterval(()=>showCampaignPhoto((photoIndex+1)%campaignPhotos.length),6000)}});
+}
+startCampaignSlideshow();
 </script></body></html>
